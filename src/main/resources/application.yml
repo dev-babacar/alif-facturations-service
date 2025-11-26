@@ -1,0 +1,71 @@
+server:
+  port: 8091
+
+spring:
+  application:
+    name: alif-paiements-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/alif_services_db_generate
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+      jdbc:
+        lob:
+          non_contextual_creation: true
+    properties:
+      hibernate:
+        default_schema: public
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  batch:
+    job:
+      enable: false
+    jdbc:
+      initialize-schema: always
+
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  data:
+    web:
+      pageable:
+        one-indexed-parameters: true
+
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+    database: 0
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8081/eureka
+    registerWithEureka: false
+    fetchRegistry: false
+
+info:
+  app:
+    name: ${spring.application.name}
+  server:
+  port: 8091
+
+  # Logs pour debug Redis
+  logging:
+    level:
+      org.springframework.data.redis: INFO
+      net.atos.alif.config: INFO
+      org.springframework.web: DEBUG
+      org.springframework.http: DEBUG
